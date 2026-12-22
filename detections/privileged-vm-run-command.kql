@@ -1,0 +1,21 @@
+// Privileged VM Run Command activity
+// Data source: AzureActivity (Administrative category)
+// MITRE ATT&CK: T1651 Cloud Administration Command
+//
+// Covers the action API (runCommand/action) and the managed API
+// (runCommands/write).
+//
+// Duplicate control: one operation writes several rows (Start, Accept,
+// Success), so only the final Success row is used. The rule looks back 30
+// minutes to tolerate late data but runs every 15, so ingestion_time() makes
+// sure that each row is evaluated once.
+AzureActivity
+| where ingestion_time() > ago(15m)
+| where OperationNameValue in~ (
+    "Microsoft.Compute/virtualMachines/runCommand/action",
+    "Microsoft.Compute/virtualMachines/runCommands/write")
+| where ActivityStatusValue in~ ("Success", "Succeeded")
+| summarize arg_max(TimeGenerated, OperationNameValue, CallerIpAddress, ResourceGroup, SubscriptionId)
+    by CorrelationId, Caller, TargetVm = tolower(_ResourceId)
+| project TimeGenerated, Caller, CallerIpAddress, TargetVm, OperationNameValue,
+          ResourceGroup, SubscriptionId, CorrelationId

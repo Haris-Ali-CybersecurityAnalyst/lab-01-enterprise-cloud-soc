@@ -1,0 +1,8 @@
+// How many alerts does each incident hold?
+// A high ratio for one entity pair points to a grouping or frequency problem.
+SecurityIncident
+| where TimeGenerated > ago(30d)
+| summarize arg_max(TimeGenerated, Title, Status, AlertIds) by IncidentNumber
+| extend AlertCount = array_length(AlertIds)
+| project IncidentNumber, Title, Status, AlertCount
+| order by AlertCount desc

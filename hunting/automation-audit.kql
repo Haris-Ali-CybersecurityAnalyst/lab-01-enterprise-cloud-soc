@@ -1,0 +1,8 @@
+// Which incident updates were made by automation rather than by a person?
+SecurityIncident
+| where TimeGenerated > ago(30d)
+| extend Actor = tostring(ModifiedBy), AssignedTo = tostring(Owner.assignedTo)
+| where Actor has_any ("Automation rule", "Playbook")
+| summarize Updates = count(), LastUpdate = max(TimeGenerated)
+    by IncidentNumber, Title, Actor, AssignedTo
+| order by LastUpdate desc

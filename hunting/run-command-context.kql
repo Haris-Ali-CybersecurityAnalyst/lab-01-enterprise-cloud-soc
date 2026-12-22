@@ -1,0 +1,9 @@
+// What else did the caller do in the hour around a Run Command?
+let suspect = "<caller UPN or object ID from the incident>";
+let pivot   = datetime(2026-01-01T00:00:00Z);  // incident start time
+AzureActivity
+| where TimeGenerated between (pivot - 1h .. pivot + 1h)
+| where Caller =~ suspect
+| project TimeGenerated, OperationNameValue, ActivityStatusValue,
+          CallerIpAddress, ResourceGroup, _ResourceId, CorrelationId
+| order by TimeGenerated asc
