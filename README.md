@@ -8,7 +8,7 @@
 A Microsoft Sentinel lab that detects commands run inside a virtual machine through the Azure control plane, turns them into incidents, and assigns and tags each incident automatically.
 
 > [!NOTE]
-> **How to read this repository.** The results are the ones recorded in the original lab. The code is a clean reference version of the design, prepared for publication with example names and addresses. It is not an export of the original environment. Lab evidence is listed in [`evidence/`](evidence/) and is added only after it has been sanitised.
+> **How to read this repository.** [`original/`](original/) holds the detection and automation rules exported from the lab. [`evidence/`](evidence/) holds what the lab recorded. Account names, IDs and addresses were removed or replaced before publication, and [`evidence/README.md`](evidence/README.md) says how. The rest of the code is a separate reference version, prepared for publication after the lab.
 
 ## Why this detection matters
 
@@ -22,15 +22,35 @@ Azure Run Command lets an identity with enough rights run a script inside a VM a
 
 ![Recorded results: 6 incidents, 29 alert records, 27 automation updates](assets/results.png)
 
-| Measure | Result | Meaning |
+| Measure | Result | Source |
 |---|---:|---|
-| Incidents validated | 6 | Raised by controlled Run Command tests |
-| Alert records reviewed | 29 | About 4.8 alerts for each incident |
-| Automation updates | 27 | Owner and tag changes attributed to SOAR |
+| Incidents from this detection | 6 | [`incidents.csv`](evidence/data/incidents.csv) |
+| Alert records | 29 | [`alerts.csv`](evidence/data/alerts.csv) |
+| Separate Run Command operations in those alerts | 19 | [`alerts.csv`](evidence/data/alerts.csv) |
+| Updates made by the automation rule | 27 | [`automation-updates.csv`](evidence/data/automation-updates.csv) |
+| Log ingestion delay, 4 events | 333 to 589 seconds | [`ingestion-delay-query.csv`](evidence/data/ingestion-delay-query.csv) |
 
-**The main finding is the ratio.** Six incidents held 29 alerts, so the rule reported the same activity more than once. A detection that works but repeats itself costs analyst time, which makes this a tuning gap and not a success.
+### Two problems the data shows
+
+**The same command was reported two or three times.** The rule runs every 5 minutes and looks back 15 minutes, so one event stays in view for several runs. Each of the 19 operations appears in two or three alerts. The rule removes duplicates inside one run, but not between runs.
+
+**The automation ran twice.** Two enabled automation rules share the same name and actions. The first incident they handled has 3 updates (owner and two tags). Every later one has 6.
+
+The first incident was investigated by hand and closed as *Benign Positive, suspicious but expected*. Its [full history](evidence/data/incident-1-history.csv) is included.
+
+## In the lab
+
+![The first incident, created by the custom rule. The source address is covered](evidence/screenshots/03-incident-1.png)
+
+*The first incident, created by the custom rule. The source address is covered*
+
+![Incident 2 with an owner and both tags set by automation. Personal details are covered](evidence/screenshots/05-incident-2-owner-and-tags.png)
+
+*Incident 2 with an owner and both tags set by automation. Personal details are covered*
 
 ## How the reference rule prevents duplicates
+
+The [reference rule](detections/privileged-vm-run-command.kql) is a proposed fix. It was not deployed in the lab, so no reduction has been measured.
 
 | Cause | Control in this repository |
 |---|---|
@@ -44,11 +64,13 @@ The trade-off is that failed attempts are not reported. A separate low-severity 
 
 | Path | Purpose |
 |---|---|
-| [`detections/`](detections/privileged-vm-run-command.kql) | The KQL detection |
+| [`original/vm-run-command-rule.kql`](original/vm-run-command-rule.kql) | **The rule used in the lab**, with its [full settings](original/vm-run-command-rule.json) |
+| [`original/automation-rules.json`](original/automation-rules.json) | **The automation rules used in the lab** |
+| [`evidence/`](evidence/) | Data exports and five screenshots |
+| [`detections/`](detections/privileged-vm-run-command.kql) | Reference detection with duplicate control |
 | [`hunting/`](hunting/) | Duplicate review, automation audit, and context around an incident |
-| [`infra/`](infra/) | Bicep for the network, VM, workspace, Sentinel, rule and automation |
+| [`infra/`](infra/) | Reference Bicep for the network, VM, workspace, Sentinel, rule and automation |
 | [`docs/triage-runbook.md`](docs/triage-runbook.md) | What an analyst does with the incident |
-| [`evidence/`](evidence/) | Evidence register |
 
 ## Deploy
 

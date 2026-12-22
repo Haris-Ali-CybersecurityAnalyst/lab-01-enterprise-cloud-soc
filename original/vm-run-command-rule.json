@@ -1,0 +1,63 @@
+{
+  "kind": "Scheduled",
+  "properties": {
+    "alertRuleTemplateName": null,
+    "customDetails": {
+      "AffectedResource": "ResourceId",
+      "Caller": "Caller",
+      "CorrelationID": "CorrelationId",
+      "Operation": "OperationNameValue"
+    },
+    "description": "Detects successful Azure VM Run Command operations that require security investigation.",
+    "displayName": "Azure Suspicious VM Remote Command Execution",
+    "enabled": true,
+    "entityMappings": [
+      {
+        "entityType": "IP",
+        "fieldMappings": [
+          {
+            "columnName": "CallerIpAddress",
+            "identifier": "Address"
+          }
+        ]
+      },
+      {
+        "entityType": "AzureResource",
+        "fieldMappings": [
+          {
+            "columnName": "ResourceId",
+            "identifier": "ResourceId"
+          }
+        ]
+      }
+    ],
+    "eventGroupingSettings": {
+      "aggregationKind": "SingleAlert"
+    },
+    "incidentConfiguration": {
+      "createIncident": true,
+      "groupingConfiguration": {
+        "enabled": true,
+        "groupByAlertDetails": [],
+        "groupByCustomDetails": [],
+        "groupByEntities": [],
+        "lookbackDuration": "PT1H",
+        "matchingMethod": "AllEntities",
+        "reopenClosedIncident": false
+      }
+    },
+    "lastModifiedUtc": "2026-11-24T19:18:32.4037206Z",
+    "query": "AzureActivity\r\n| where TimeGenerated > ago(15m)\r\n| where ResourceGroup =~ \"rg-advanced-security-lab\"\r\n| where OperationNameValue =~ \"MICROSOFT.COMPUTE/VIRTUALMACHINES/RUNCOMMAND/ACTION\"\r\n| where ActivityStatusValue =~ \"Success\"\r\n| summarize arg_max(TimeGenerated, *) by CorrelationId\r\n| project TimeGenerated,\r\n          Caller,\r\n          CallerIpAddress,\r\n          OperationNameValue,\r\n          ResourceId,\r\n          CorrelationId",
+    "queryFrequency": "PT5M",
+    "queryPeriod": "PT15M",
+    "severity": "Medium",
+    "suppressionDuration": "PT5H",
+    "suppressionEnabled": false,
+    "tactics": [
+      "Execution"
+    ],
+    "techniques": [],
+    "triggerOperator": "GreaterThan",
+    "triggerThreshold": 0
+  }
+}

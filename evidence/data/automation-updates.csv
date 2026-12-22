@@ -1,0 +1,28 @@
+incident,updated_utc,modified_by,owner_set,tags
+2,2026-11-24T19:16:46.0963793Z,Automation rule - SOAR-Cloud-Execution-Incident-Triage,yes,
+2,2026-11-24T19:16:49.0561346Z,Automation rule - SOAR-Cloud-Execution-Incident-Triage,yes,CloudSecurity
+2,2026-11-24T19:16:52.7731852Z,Automation rule - SOAR-Cloud-Execution-Incident-Triage,yes,CloudSecurity PrivilegedExecution
+3,2026-11-25T06:24:56.2839435Z,Automation rule - SOAR-Cloud-Execution-Incident-Triage,yes,
+3,2026-11-25T06:24:59.2218434Z,Automation rule - SOAR-Cloud-Execution-Incident-Triage,yes,CloudSecurity
+3,2026-11-25T06:25:02.1198397Z,Automation rule - SOAR-Cloud-Execution-Incident-Triage,yes,CloudSecurity PrivilegedExecution
+3,2026-11-25T06:25:05.1225094Z,Automation rule - SOAR-Cloud-Execution-Incident-Triage,yes,CloudSecurity PrivilegedExecution
+3,2026-11-25T06:25:08.1279048Z,Automation rule - SOAR-Cloud-Execution-Incident-Triage,yes,CloudSecurity PrivilegedExecution
+3,2026-11-25T06:25:10.9001912Z,Automation rule - SOAR-Cloud-Execution-Incident-Triage,yes,CloudSecurity PrivilegedExecution
+4,2026-11-25T09:04:43.1495453Z,Automation rule - SOAR-Cloud-Execution-Incident-Triage,yes,
+4,2026-11-25T09:04:47.0966814Z,Automation rule - SOAR-Cloud-Execution-Incident-Triage,yes,CloudSecurity
+4,2026-11-25T09:04:50.498459Z,Automation rule - SOAR-Cloud-Execution-Incident-Triage,yes,CloudSecurity PrivilegedExecution
+4,2026-11-25T09:04:54.6273646Z,Automation rule - SOAR-Cloud-Execution-Incident-Triage,yes,CloudSecurity PrivilegedExecution
+4,2026-11-25T09:04:57.2744896Z,Automation rule - SOAR-Cloud-Execution-Incident-Triage,yes,CloudSecurity PrivilegedExecution
+4,2026-11-25T09:05:01.1999331Z,Automation rule - SOAR-Cloud-Execution-Incident-Triage,yes,CloudSecurity PrivilegedExecution
+19,2026-11-25T13:54:56.154876Z,Automation rule - SOAR-Cloud-Execution-Incident-Triage,yes,
+19,2026-11-25T13:55:00.3248864Z,Automation rule - SOAR-Cloud-Execution-Incident-Triage,yes,CloudSecurity
+19,2026-11-25T13:55:03.5881565Z,Automation rule - SOAR-Cloud-Execution-Incident-Triage,yes,CloudSecurity PrivilegedExecution
+19,2026-11-25T13:55:07.7103996Z,Automation rule - SOAR-Cloud-Execution-Incident-Triage,yes,CloudSecurity PrivilegedExecution
+19,2026-11-25T13:55:11.6324358Z,Automation rule - SOAR-Cloud-Execution-Incident-Triage,yes,CloudSecurity PrivilegedExecution
+19,2026-11-25T13:55:15.2308768Z,Automation rule - SOAR-Cloud-Execution-Incident-Triage,yes,CloudSecurity PrivilegedExecution
+22,2026-11-25T16:05:03.166587Z,Automation rule - SOAR-Cloud-Execution-Incident-Triage,yes,
+22,2026-11-25T16:05:07.1943828Z,Automation rule - SOAR-Cloud-Execution-Incident-Triage,yes,CloudSecurity
+22,2026-11-25T16:05:09.7529062Z,Automation rule - SOAR-Cloud-Execution-Incident-Triage,yes,CloudSecurity PrivilegedExecution
+22,2026-11-25T16:05:12.5418213Z,Automation rule - SOAR-Cloud-Execution-Incident-Triage,yes,CloudSecurity PrivilegedExecution
+22,2026-11-25T16:05:16.0342345Z,Automation rule - SOAR-Cloud-Execution-Incident-Triage,yes,CloudSecurity PrivilegedExecution
+22,2026-11-25T16:05:18.5920405Z,Automation rule - SOAR-Cloud-Execution-Incident-Triage,yes,CloudSecurity PrivilegedExecution

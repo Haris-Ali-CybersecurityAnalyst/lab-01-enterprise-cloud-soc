@@ -1,0 +1,7 @@
+incident,title,severity,status,classification,alerts,first_activity_utc,created_utc,tags
+1,Azure Suspicious VM Remote Command Execution,Medium,Closed,BenignPositive,6,2026-11-24T17:52:21Z,2026-11-24T18:06:08.3966667Z,
+2,Azure Suspicious VM Remote Command Execution,Medium,New,,4,2026-11-24T19:00:34Z,2026-11-24T19:16:13.39Z,CloudSecurity PrivilegedExecution
+3,Azure Suspicious VM Remote Command Execution,Medium,New,,4,2026-11-25T06:17:46Z,2026-11-25T06:24:48.0633333Z,CloudSecurity PrivilegedExecution
+4,Azure Suspicious VM Remote Command Execution,Medium,New,,10,2026-11-25T08:54:25Z,2026-11-25T09:04:34.24Z,CloudSecurity PrivilegedExecution
+19,Azure Suspicious VM Remote Command Execution,Medium,New,,2,2026-11-25T13:40:58Z,2026-11-25T13:54:46.4833333Z,CloudSecurity PrivilegedExecution
+22,Azure Suspicious VM Remote Command Execution,Medium,New,,2,2026-11-25T15:56:28Z,2026-11-25T16:04:31.5766667Z,CloudSecurity PrivilegedExecution

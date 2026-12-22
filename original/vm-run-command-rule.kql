@@ -1,0 +1,12 @@
+AzureActivity
+| where TimeGenerated > ago(15m)
+| where ResourceGroup =~ "rg-advanced-security-lab"
+| where OperationNameValue =~ "MICROSOFT.COMPUTE/VIRTUALMACHINES/RUNCOMMAND/ACTION"
+| where ActivityStatusValue =~ "Success"
+| summarize arg_max(TimeGenerated, *) by CorrelationId
+| project TimeGenerated,
+          Caller,
+          CallerIpAddress,
+          OperationNameValue,
+          ResourceId,
+          CorrelationId

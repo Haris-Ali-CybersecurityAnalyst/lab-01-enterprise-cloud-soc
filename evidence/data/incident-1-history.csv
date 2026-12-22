@@ -1,0 +1,12 @@
+updated_utc,modified_by,status,classification,reason
+2026-11-24T18:06:08.3966667Z,Incident created from alert,New,,
+2026-11-24T18:11:27.4597195Z,Microsoft Defender XDR - alert correlation,New,,
+2026-11-24T18:16:30.0202532Z,Microsoft Defender XDR - alert correlation,New,,
+2026-11-24T18:21:47.3452926Z,Microsoft Defender XDR - alert correlation,New,,
+2026-11-24T18:25:17.2282616Z,SOC Analyst,New,,
+2026-11-24T18:26:08.2325278Z,SOC Analyst,New,,
+2026-11-24T18:26:33.0083576Z,Microsoft Defender XDR - alert correlation,New,,
+2026-11-24T18:27:11.1078085Z,SOC Analyst,Active,,
+2026-11-24T18:31:27.8423956Z,Microsoft Defender XDR - alert correlation,Active,,
+2026-11-24T18:50:54.6003216Z,SOC Analyst,Closed,BenignPositive,SuspiciousButExpected
+2026-11-24T18:51:48.4716685Z,SOC Analyst,Closed,BenignPositive,SuspiciousButExpected

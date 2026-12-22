@@ -1,0 +1,189 @@
+[
+  {
+    "properties": {
+      "actions": [
+        {
+          "actionConfiguration": {
+            "classification": null,
+            "classificationComment": null,
+            "classificationReason": null,
+            "labels": null,
+            "owner": {
+              "assignedTo": "SOC Analyst",
+              "email": null,
+              "objectId": "00000000-0000-0000-0000-000000000001",
+              "userPrincipalName": "analyst@example.com"
+            },
+            "severity": null,
+            "status": null
+          },
+          "actionType": "ModifyProperties",
+          "order": 1
+        },
+        {
+          "actionConfiguration": {
+            "classification": null,
+            "classificationComment": null,
+            "classificationReason": null,
+            "labels": [
+              {
+                "labelName": "CloudSecurity",
+                "labelType": "User"
+              }
+            ],
+            "owner": null,
+            "severity": null,
+            "status": null
+          },
+          "actionType": "ModifyProperties",
+          "order": 2
+        },
+        {
+          "actionConfiguration": {
+            "classification": null,
+            "classificationComment": null,
+            "classificationReason": null,
+            "labels": [
+              {
+                "labelName": "PrivilegedExecution",
+                "labelType": "User"
+              }
+            ],
+            "owner": null,
+            "severity": null,
+            "status": null
+          },
+          "actionType": "ModifyProperties",
+          "order": 3
+        }
+      ],
+      "createdBy": {
+        "email": null,
+        "name": "SOC Analyst",
+        "objectId": "00000000-0000-0000-0000-000000000001",
+        "userPrincipalName": "analyst@example.com"
+      },
+      "createdTimeUtc": "2026-11-24T18:59:52Z",
+      "displayName": "SOAR-Cloud-Execution-Incident-Triage",
+      "lastModifiedBy": {
+        "email": null,
+        "name": "SOC Analyst",
+        "objectId": "00000000-0000-0000-0000-000000000001",
+        "userPrincipalName": "analyst@example.com"
+      },
+      "lastModifiedTimeUtc": "2026-11-24T19:09:48Z",
+      "order": 1,
+      "triggeringLogic": {
+        "conditions": [
+          {
+            "conditionProperties": {
+              "operator": "Contains",
+              "propertyName": "IncidentRelatedAnalyticRuleIds",
+              "propertyValues": [
+                "/subscriptions/00000000-0000-0000-0000-000000000002/resourceGroups/rg-advanced-security-lab/providers/Microsoft.OperationalInsights/workspaces/law-security-1795502051/providers/Microsoft.SecurityInsights/alertRules/BuiltInFusion",
+                "/subscriptions/00000000-0000-0000-0000-000000000002/resourceGroups/rg-advanced-security-lab/providers/Microsoft.OperationalInsights/workspaces/law-security-1795502051/providers/Microsoft.SecurityInsights/alertRules/00000000-0000-0000-0000-000000000003"
+              ]
+            },
+            "conditionType": "Property"
+          }
+        ],
+        "isEnabled": true,
+        "triggersOn": "Incidents",
+        "triggersWhen": "Created"
+      }
+    }
+  },
+  {
+    "properties": {
+      "actions": [
+        {
+          "actionConfiguration": {
+            "classification": null,
+            "classificationComment": null,
+            "classificationReason": null,
+            "labels": [
+              {
+                "labelName": "CloudSecurity",
+                "labelType": "User"
+              }
+            ],
+            "owner": null,
+            "severity": null,
+            "status": null
+          },
+          "actionType": "ModifyProperties",
+          "order": 1
+        },
+        {
+          "actionConfiguration": {
+            "classification": null,
+            "classificationComment": null,
+            "classificationReason": null,
+            "labels": [
+              {
+                "labelName": "PrivilegedExecution",
+                "labelType": "User"
+              }
+            ],
+            "owner": null,
+            "severity": null,
+            "status": null
+          },
+          "actionType": "ModifyProperties",
+          "order": 2
+        },
+        {
+          "actionConfiguration": {
+            "classification": null,
+            "classificationComment": null,
+            "classificationReason": null,
+            "labels": null,
+            "owner": {
+              "assignedTo": "SOC Analyst",
+              "email": "analyst@example.com",
+              "objectId": "00000000-0000-0000-0000-000000000001",
+              "userPrincipalName": "analyst@example.com"
+            },
+            "severity": null,
+            "status": null
+          },
+          "actionType": "ModifyProperties",
+          "order": 3
+        }
+      ],
+      "createdBy": {
+        "email": null,
+        "name": "SOC Analyst",
+        "objectId": "00000000-0000-0000-0000-000000000001",
+        "userPrincipalName": "analyst@example.com"
+      },
+      "createdTimeUtc": "2026-11-24T19:18:34Z",
+      "displayName": "SOAR-Cloud-Execution-Incident-Triage",
+      "lastModifiedBy": {
+        "email": null,
+        "name": "SOC Analyst",
+        "objectId": "00000000-0000-0000-0000-000000000001",
+        "userPrincipalName": "analyst@example.com"
+      },
+      "lastModifiedTimeUtc": "2026-11-24T19:18:34Z",
+      "order": 2,
+      "triggeringLogic": {
+        "conditions": [
+          {
+            "conditionProperties": {
+              "operator": "Contains",
+              "propertyName": "IncidentRelatedAnalyticRuleIds",
+              "propertyValues": [
+                "/subscriptions/00000000-0000-0000-0000-000000000002/resourceGroups/rg-advanced-security-lab/providers/Microsoft.OperationalInsights/workspaces/law-security-1795502051/providers/Microsoft.SecurityInsights/alertRules/00000000-0000-0000-0000-000000000003"
+              ]
+            },
+            "conditionType": "Property"
+          }
+        ],
+        "isEnabled": true,
+        "triggersOn": "Incidents",
+        "triggersWhen": "Created"
+      }
+    }
+  }
+]
